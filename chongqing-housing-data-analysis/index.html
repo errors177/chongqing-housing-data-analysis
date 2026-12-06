@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>重庆二手房数据分析看板</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/echarts.min.js"></script>
+<script src="assets/echarts-wordcloud.min.js"></script>
+</head>
+<body>
+
+<div class="bg-layer"></div>
+
+<aside class="sidebar">
+  <h2>重庆二手房</h2>
+  <div class="sub-title">数据分析看板</div>
+  <a class="tab-btn active" data-tab="chartTab">图表分析</a>
+  <a class="tab-btn" data-tab="dataTab">房源数据</a>
+  <a class="tab-btn" data-tab="predictTab">单价预测</a>
+  <div class="side-foot">
+    <a href="https://github.com/errors177/chongqing-housing-data-analysis" target="_blank" rel="noopener">源码仓库 ↗</a>
+    <span>纯静态 · 模型浏览器端推理</span>
+  </div>
+</aside>
+
+<main class="main-wrap">
+
+  <h1>重庆二手房数据分析看板</h1>
+
+  <div class="tip-text" id="tipText">正在加载数据…</div>
+
+  <!-- 图表 -->
+  <section id="chartTab" class="tab-content show">
+    <div class="chart-box"><div id="c_count" class="chart"></div></div>
+    <div class="chart-box"><div id="c_price" class="chart"></div></div>
+    <div class="chart-row">
+      <div class="chart-box half"><div id="c_pie" class="chart"></div></div>
+      <div class="chart-box half"><div id="c_dist" class="chart"></div></div>
+    </div>
+    <div class="chart-box"><div id="c_word" class="chart"></div></div>
+    <div class="chart-row">
+      <div class="chart-box half"><div id="c_high" class="chart"></div></div>
+      <div class="chart-box half"><div id="c_low" class="chart"></div></div>
+    </div>
+  </section>
+
+  <!-- 房源 -->
+  <section id="dataTab" class="tab-content">
+    <div class="oper-box">
+      <h3>筛选条件</h3>
+      <div class="filter-row">
+        <label>区县</label>
+        <select id="f_dist"><option value="">全部</option></select>
+        <label>单价区间</label>
+        <input type="number" id="f_min" placeholder="最低">
+        <span class="dash">—</span>
+        <input type="number" id="f_max" placeholder="最高">
+        <button class="btn" id="btn_filter">筛选</button>
+        <button class="btn ghost" id="btn_reset">重置</button>
+      </div>
+    </div>
+    <div class="table-box">
+      <h3 id="house_title">房源列表</h3>
+      <div id="house_table"><div class="empty-tip">正在加载房源数据…</div></div>
+      <div class="page-wrap" id="house_pager"></div>
+    </div>
+  </section>
+
+  <!-- 预测 -->
+  <section id="predictTab" class="tab-content">
+    <div class="oper-box">
+      <h3>XGBoost 回归模型 · 二手房单价预测</h3>
+      <p class="desc">模型在浏览器本地完成推理，输入数据不会上传到任何服务器。</p>
+      <div class="form-row">
+        <label>所属区县</label>
+        <select id="p_dist"><option value="">请选择</option></select>
+      </div>
+      <div class="form-row">
+        <label>小区名称</label>
+        <input type="text" id="p_search" placeholder="输入关键字过滤，如 御璟" autocomplete="off">
+        <select id="p_comm"><option value="">请先选择区县</option></select>
+      </div>
+      <div class="form-row">
+        <label>房屋总价（万元）</label>
+        <input type="number" id="p_total" step="0.1" placeholder="例如 120">
+        <button class="btn" id="btn_predict">执行预测</button>
+      </div>
+    </div>
+
+    <div class="table-box" id="predictResultBox" style="display:none">
+      <h3>预测结果</h3>
+      <div id="resultText" class="result-text"></div>
+      <div id="predictChart" class="chart" style="height:420px"></div>
+    </div>
+  </section>
+
+</main>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
